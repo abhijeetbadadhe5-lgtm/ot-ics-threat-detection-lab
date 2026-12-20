@@ -1,0 +1,16 @@
+# OT/ICS Modbus/TCP Protocol Visibility Rules (Suricata 7.0.8 target)
+# Purpose: Stateless protocol visibility ONLY.
+# Context-dependent policy checks (source IP allowlists, maintenance windows,
+# and discovery thresholds) belong strictly in the Milestone 3 detection layer
+# to avoid double-counting incidents across Suricata and SIEM/Python detections.
+
+# 1. General Modbus/TCP request visibility toward cell PLC (TCP/502)
+alert tcp any any -> $PLC_SERVERS 502 (msg:"OT VISIBILITY Modbus/TCP traffic to cell PLC"; flow:to_server,established; app-layer-protocol:modbus; classtype:protocol-command-decode; sid:9001001; rev:1;)
+
+# 2. Modbus/TCP write-function visibility (FC 05, 06, 15, 16)
+# Note: Byte offset 7 in Modbus/TCP MBAP+PDU is the 1-byte Function Code
+# (Transaction ID: 2B, Protocol ID: 2B, Length: 2B, Unit ID: 1B, FC: 1B).
+# This logs visibility into write commands; it does NOT assert a policy violation.
+alert modbus any any -> $PLC_SERVERS 502 (msg:"OT VISIBILITY Modbus/TCP Write Single Coil (FC05) observed"; flow:to_server,established; content:"|00 00|"; offset:2; depth:2; byte_test:1,=,5,7; classtype:protocol-command-decode; sid:9001002; rev:1;)
+alert modbus any any -> $PLC_SERVERS 502 (msg:"OT VISIBILITY Modbus/TCP Write Single Register (FC06) observed"; flow:to_server,established; content:"|00 00|"; offset:2; depth:2; byte_test:1,=,6,7; classtype:protocol-command-decode; sid:9001003; rev:1;)
+alert modbus any any -> $PLC_SERVERS 502 (msg:"OT VISIBILITY Modbus/TCP Write Multiple Coils/Registers (FC15/16) observed"; flow:to_server,established; content:"|00 00|"; offset:2; depth:2; byte_test:1,>=,15,7; byte_test:1,<=,16,7; classtype:protocol-command-decode; sid:9001004; rev:1;)

@@ -1,0 +1,67 @@
+{
+  "plc_hostname": "plc-biw-conv-01",
+  "cell_id": "CELL-BIW-02",
+  "modbus_unit_id": 1,
+  "tags": [
+    {
+      "tag_name": "conveyor_run_cmd",
+      "openplc_address": "%QX0.0",
+      "modbus_type": "coil",
+      "modbus_address_zero_based": 0,
+      "modbus_display_ref": "00001",
+      "data_type": "BOOL",
+      "role": "Motor run command (0 = Stop, 1 = Run)",
+      "benign_access": "HMI read (FC01); EWS maintenance write (FC05)"
+    },
+    {
+      "tag_name": "conveyor_interlock_stop",
+      "openplc_address": "%QX0.1",
+      "modbus_type": "coil",
+      "modbus_address_zero_based": 1,
+      "modbus_display_ref": "00002",
+      "data_type": "BOOL",
+      "role": "Safety/interlock stop request",
+      "benign_access": "HMI read (FC01); EWS maintenance write (FC05)"
+    },
+    {
+      "tag_name": "motor_running_fb",
+      "openplc_address": "%IX0.0",
+      "modbus_type": "discrete_input",
+      "modbus_address_zero_based": 0,
+      "modbus_display_ref": "10001",
+      "data_type": "BOOL",
+      "role": "Conveyor drive running feedback",
+      "benign_access": "HMI read-only (FC02)"
+    },
+    {
+      "tag_name": "speed_setpoint_rpm",
+      "openplc_address": "%QW0",
+      "modbus_type": "holding_register",
+      "modbus_address_zero_based": 0,
+      "modbus_display_ref": "40001",
+      "data_type": "INT",
+      "role": "Target conveyor motor speed (0-2000 RPM)",
+      "benign_access": "HMI read (FC03); EWS maintenance write (FC06)"
+    },
+    {
+      "tag_name": "part_counter",
+      "openplc_address": "%IW0",
+      "modbus_type": "input_register",
+      "modbus_address_zero_based": 0,
+      "modbus_display_ref": "30001",
+      "data_type": "INT",
+      "role": "Subframes transferred in shift",
+      "benign_access": "HMI read-only (FC04)"
+    },
+    {
+      "tag_name": "fault_code",
+      "openplc_address": "%IW1",
+      "modbus_type": "input_register",
+      "modbus_address_zero_based": 1,
+      "modbus_display_ref": "30002",
+      "data_type": "INT",
+      "role": "Drive/guard fault code (0 = Healthy, 101 = Interlock, 202 = Over-speed)",
+      "benign_access": "HMI read-only (FC04)"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "timezone": "UTC",
+  "alert_count": 3,
+  "alerts": [
+    {
+      "alert_id": "alrt-write-2328db3e4988",
+      "timestamp": "2026-10-14T02:45:12Z",
+      "rule_id": "modbus_unauthorized_write",
+      "rule_name": "Unauthorized Modbus Write Policy Violation",
+      "severity": "high",
+      "telemetry_origin": "synthetic",
+      "validation_basis": "fixture_validation",
+      "source_ip": "10.20.40.99",
+      "source_hostname": "unregistered",
+      "affected_plc_ip": "10.20.40.10",
+      "affected_plc_hostname": "plc-biw-conv-01",
+      "evidence_event_ids": [
+        "syn-evt-0005",
+        "syn-evt-0006"
+      ],
+      "correlation_ref": "ref-unauth-src-write-001",
+      "reason": "Modbus FC 05 (Write Single Coil) write sent to plc-biw-conv-01 (10.20.40.10:502): source 10.20.40.99 (unregistered) is not in authorized_write_sources ['10.20.40.30'].",
+      "evidence_summary": {
+        "function_code": 5,
+        "function_name": "Write Single Coil",
+        "unit_id": 1,
+        "transaction_id": 3001,
+        "register_address": null,
+        "coil_address": 1,
+        "value": 0,
+        "controller_response_observed": true,
+        "response_event_id": "syn-evt-0006",
+        "src_authorized": false,
+        "in_maintenance_window": true
+      },
+      "mitre_ics": [
+        {
+          "technique_id": "T1692.001",
+          "technique_name": "Unauthorized Command Message (Lab Policy Mapping)",
+          "mapping_basis": "Modbus write command FC 05 (Write Single Coil) directed at PLC 10.20.40.10:502 violated write allowlist/window policy.",
+          "validation_basis": "fixture_validation"
+        }
+      ]
+    },
+    {
+      "alert_id": "alrt-write-5ba4aa3c853e",
+      "timestamp": "2026-10-14T14:22:10Z",
+      "rule_id": "modbus_unauthorized_write",
+      "rule_name": "Unauthorized Modbus Write Policy Violation",
+      "severity": "high",
+      "telemetry_origin": "synthetic",
+      "validation_basis": "fixture_validation",
+      "source_ip": "10.20.40.30",
+      "source_hostname": "ews-biw-01",
+      "affected_plc_ip": "10.20.40.10",
+      "affected_plc_hostname": "plc-biw-conv-01",
+      "evidence_event_ids": [
+        "syn-evt-0007",
+        "syn-evt-0008"
+      ],
+      "correlation_ref": "ref-out-of-window-write-001",
+      "reason": "Modbus FC 06 (Write Single Register) write sent to plc-biw-conv-01 (10.20.40.10:502): timestamp 2026-10-14T14:22:10Z is outside UTC maintenance window [02:00:00, 04:00:00).",
+      "evidence_summary": {
+        "function_code": 6,
+        "function_name": "Write Single Register",
+        "unit_id": 1,
+        "transaction_id": 4001,
+        "register_address": 40001,
+        "coil_address": null,
+        "value": 1800,
+        "controller_response_observed": true,
+        "response_event_id": "syn-evt-0008",
+        "src_authorized": true,
+        "in_maintenance_window": false
+      },
+      "mitre_ics": [
+        {
+          "technique_id": "T1692.001",
+          "technique_name": "Unauthorized Command Message (Lab Policy Mapping)",
+          "mapping_basis": "Modbus write command FC 06 (Write Single Register) directed at PLC 10.20.40.10:502 violated write allowlist/window policy.",
+          "validation_basis": "fixture_validation"
+        }
+      ]
+    },
+    {
+      "alert_id": "alrt-disc-b277cac79d2f",
+      "timestamp": "2026-10-14T14:30:01Z",
+      "rule_id": "unexpected_ot_discovery",
+      "rule_name": "Unexpected OT Discovery Outside Inventory Baseline",
+      "severity": "medium",
+      "telemetry_origin": "synthetic",
+      "validation_basis": "fixture_validation",
+      "source_ip": "10.20.40.155",
+      "source_hostname": "unregistered",
+      "affected_plc_ip": "10.20.40.10",
+      "affected_plc_hostname": "plc-biw-conv-01",
+      "evidence_event_ids": [
+        "syn-evt-0012",
+        "syn-evt-0013",
+        "syn-evt-0014",
+        "syn-evt-0015",
+        "syn-evt-0016",
+        "syn-evt-0017"
+      ],
+      "correlation_ref": "ref-disc-sweep-001",
+      "reason": "Unapproved host 10.20.40.155 probed 4 distinct IP(s) and up to 3 distinct port(s) on a single host within 60s (thresholds: >= 3 IPs or >= 3 ports).",
+      "evidence_summary": {
+        "distinct_target_ips": [
+          "10.20.40.10",
+          "10.20.40.11",
+          "10.20.40.12",
+          "10.20.40.20"
+        ],
+        "distinct_target_ports": [
+          22,
+          102,
+          502,
+          44818
+        ],
+        "max_ports_on_single_host": 3,
+        "most_probed_host": "10.20.40.10",
+        "conn_states_observed": [
+          "REJ",
+          "S0",
+          "SF"
+        ],
+        "burst_span_seconds": 5,
+        "event_count": 6
+      },
+      "mitre_ics": [
+        {
+          "technique_id": "T0846",
+          "technique_name": "Remote System Discovery",
+          "mapping_basis": "Source 10.20.40.155 enumerated 4 distinct destination IPs (10.20.40.10, 10.20.40.11, 10.20.40.12, 10.20.40.20) within 5s.",
+          "validation_basis": "fixture_validation"
+        },
+        {
+          "technique_id": "T0846.001",
+          "technique_name": "Port Scan",
+          "mapping_basis": "Source 10.20.40.155 probed 3 distinct TCP ports (102, 502, 44818) on 10.20.40.10 within 5s.",
+          "validation_basis": "fixture_validation"
+        }
+      ]
+    }
+  ]
+}

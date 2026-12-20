@@ -1,0 +1,60 @@
+{
+  "ot-alerts": {
+    "mappings": {
+      "properties": {
+        "alert_id": { "type": "keyword" },
+        "timestamp": { "type": "date" },
+        "rule_id": { "type": "keyword" },
+        "rule_name": { "type": "keyword" },
+        "severity": { "type": "keyword" },
+        "telemetry_origin": { "type": "keyword" },
+        "validation_basis": { "type": "keyword" },
+        "source_ip": { "type": "ip" },
+        "source_hostname": { "type": "keyword" },
+        "affected_plc_ip": { "type": "ip" },
+        "affected_plc_hostname": { "type": "keyword" },
+        "evidence_event_ids": { "type": "keyword" },
+        "correlation_ref": { "type": "keyword" },
+        "reason": {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } }
+        }
+      }
+    }
+  },
+  "ot-telemetry": {
+    "mappings": {
+      "properties": {
+        "event_id": { "type": "keyword" },
+        "timestamp": { "type": "date" },
+        "telemetry_origin": { "type": "keyword" },
+        "telemetry": {
+          "properties": {
+            "event_type": { "type": "keyword" },
+            "src_ip": { "type": "ip" },
+            "src_port": { "type": "integer" },
+            "dst_ip": { "type": "ip" },
+            "dst_port": { "type": "integer" },
+            "protocol": { "type": "keyword" },
+            "conn_state": { "type": "keyword" },
+            "related_event_ids": { "type": "keyword" },
+            "correlation_ref": { "type": "keyword" },
+            "modbus": {
+              "properties": {
+                "unit_id": { "type": "integer" },
+                "transaction_id": { "type": "integer" },
+                "function_code": { "type": "integer" },
+                "function_name": { "type": "keyword" },
+                "direction": { "type": "keyword" },
+                "register_address": { "type": "integer" },
+                "coil_address": { "type": "integer" },
+                "quantity": { "type": "integer" },
+                "value": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

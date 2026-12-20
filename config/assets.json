@@ -1,0 +1,49 @@
+{
+  "cell_id": "CELL-BIW-02",
+  "cell_name": "Body-in-White Line 2 - Subframe Transfer Cell",
+  "site": "Veloce Motors Assembly - Plant East (Fictional)",
+  "subnet": "10.20.40.0/24",
+  "timezone": "UTC",
+  "assets": [
+    {
+      "hostname": "plc-biw-conv-01",
+      "ip": "10.20.40.10",
+      "role": "plc",
+      "purdue_level": 1,
+      "vendor_profile": "OpenPLC-compatible Modbus/TCP Controller (Fictional)",
+      "modbus_unit_id": 1,
+      "listening_ports": [502],
+      "description": "Conveyor cell PLC controlling motor starter coil and line speed registers."
+    },
+    {
+      "hostname": "hmi-biw-01",
+      "ip": "10.20.40.20",
+      "role": "hmi",
+      "purdue_level": 2,
+      "expected_targets": ["10.20.40.10"],
+      "expected_ports": [502],
+      "allowed_modbus_function_codes": [1, 2, 3, 4],
+      "description": "Operator HMI polling conveyor status and speed telemetry (read-only)."
+    },
+    {
+      "hostname": "ews-biw-01",
+      "ip": "10.20.40.30",
+      "role": "engineering_workstation",
+      "purdue_level": 2,
+      "expected_targets": ["10.20.40.10"],
+      "expected_ports": [502],
+      "allowed_modbus_function_codes": [1, 2, 3, 4, 5, 6, 15, 16],
+      "description": "Engineering workstation authorized for maintenance-window PLC writes."
+    },
+    {
+      "hostname": "inv-ot-01",
+      "ip": "10.20.40.40",
+      "role": "inventory_host",
+      "purdue_level": 2,
+      "expected_targets": ["10.20.40.10", "10.20.40.20", "10.20.40.30"],
+      "expected_ports": [502],
+      "allowed_modbus_function_codes": [43],
+      "description": "Approved OT asset inventory collector for scheduled cell census."
+    }
+  ]
+}

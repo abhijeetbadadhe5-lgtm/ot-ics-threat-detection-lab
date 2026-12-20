@@ -1,0 +1,21 @@
+services:
+  openplc:
+    image: ot-lab-openplc:v3
+    build:
+      context: https://github.com/thiagoralves/OpenPLC_v3.git#b5d41356dab4aeadca0dd7ca64ba542f870b595d
+    container_name: ot-lab-openplc
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:1502:502"
+    volumes:
+      - openplc_data:/docker_persistent
+    networks:
+      - ot_cell_isolated
+    restart: "no"
+
+networks:
+  ot_cell_isolated:
+    driver: bridge
+
+volumes:
+  openplc_data:

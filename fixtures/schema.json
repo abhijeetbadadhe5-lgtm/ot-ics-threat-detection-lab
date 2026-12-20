@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OT/ICS Normalized Synthetic Event Dataset",
+  "description": "Schema separating detection-visible telemetry from fixture evaluation labels.",
+  "type": "object",
+  "required": ["dataset_id", "timezone", "events"],
+  "properties": {
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "timezone": { "type": "string", "const": "UTC" },
+    "description": { "type": "string" },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "telemetry_origin",
+          "timestamp",
+          "telemetry",
+          "fixture_metadata"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^syn-evt-[0-9]{4}$"
+          },
+          "telemetry_origin": {
+            "type": "string",
+            "const": "synthetic"
+          },
+          "timestamp": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "telemetry": {
+            "type": "object",
+            "description": "Fields visible to detection logic. Must never contain expected labels.",
+            "required": [
+              "event_type",
+              "src_ip",
+              "src_port",
+              "dst_ip",
+              "dst_port",
+              "protocol",
+              "conn_state",
+              "related_event_ids",
+              "correlation_ref"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "event_type": { "type": "string", "enum": ["modbus", "network_conn"] },
+              "src_ip": { "type": "string" },
+              "src_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+              "dst_ip": { "type": "string" },
+              "dst_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+              "protocol": { "type": "string", "enum": ["modbus_tcp", "tcp"] },
+              "conn_state": { "type": "string", "enum": ["SF", "S0", "REJ", "RSTO", "RSTR"] },
+              "related_event_ids": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^syn-evt-[0-9]{4}$" }
+              },
+              "correlation_ref": { "type": "string", "minLength": 1 },
+              "modbus": {
+                "type": ["object", "null"],
+                "required": [
+                  "unit_id",
+                  "transaction_id",
+                  "function_code",
+                  "function_name",
+                  "direction"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit_id": { "type": "integer", "minimum": 0, "maximum": 255 },
+                  "transaction_id": { "type": "integer", "minimum": 0, "maximum": 65535 },
+                  "function_code": { "type": "integer", "minimum": 1, "maximum": 127 },
+                  "function_name": { "type": "string", "minLength": 1 },
+                  "direction": { "type": "string", "enum": ["request", "response"] },
+                  "register_address": { "type": ["integer", "null"], "minimum": 0 },
+                  "coil_address": { "type": ["integer", "null"], "minimum": 0 },
+                  "quantity": { "type": ["integer", "null"], "minimum": 1 },
+                  "value": { "type": ["integer", "boolean", "null"] }
+                }
+              }
+            }
+          },
+          "fixture_metadata": {
+            "type": "object",
+            "description": "Ground-truth labels strictly isolated from detection inputs.",
+            "required": [
+              "scenario",
+              "expected_alert",
+              "expected_rule",
+              "expected_disposition",
+              "notes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "scenario": {
+                "type": "string",
+                "enum": [
+                  "normal_hmi_polling",
+                  "approved_maintenance_write",
+                  "write_unexpected_source",
+                  "write_outside_maintenance_window",
+                  "approved_inventory_activity",
+                  "unexpected_discovery_activity"
+                ]
+              },
+              "expected_alert": { "type": "boolean" },
+              "expected_rule": {
+                "type": ["string", "null"],
+                "enum": [
+                  null,
+                  "modbus_unauthorized_write",
+                  "unexpected_ot_discovery"
+                ]
+              },
+              "expected_disposition": {
+                "type": "string",
+                "enum": ["benign", "suspicious"]
+              },
+              "notes": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

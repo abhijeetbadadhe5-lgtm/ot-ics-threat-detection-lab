@@ -1,0 +1,37 @@
+%YAML 1.1
+---
+# Minimal offline Suricata configuration (target version: Suricata 7.0.8)
+# Used exclusively for offline PCAP replay (-r <pcap> -c suricata-offline.yaml).
+
+vars:
+  address-groups:
+    HOME_NET: "[10.20.40.0/24,172.16.0.0/12]"
+    # 10.20.40.10 = documented cell PLC; 172.16.0.0/12 = local Docker bridge OpenPLC baseline
+    PLC_SERVERS: "[10.20.40.10,172.16.0.0/12]"
+  port-groups:
+    MODBUS_PORTS: "502"
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            payload: no
+            metadata: yes
+        - modbus:
+            enabled: yes
+        - flow
+
+app-layer:
+  protocols:
+    modbus:
+      enabled: yes
+      detection-ports:
+        dp: 502
+      stream-depth: 0
+
+default-rule-path: /rules
+rule-files:
+  - ot-modbus-visibility.rules

@@ -1,0 +1,1117 @@
+{
+  "dataset_id": "ot-biw-normalized-sensor-events",
+  "timezone": "UTC",
+  "sources_processed": [
+    "sensors\\native\\zeek\\conn.log",
+    "sensors\\native\\zeek\\modbus.log",
+    "sensors\\native\\suricata\\eve.json"
+  ],
+  "events": [
+    {
+      "event_id": "zeek-conn-0001",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd"
+      }
+    },
+    {
+      "event_id": "zeek-mb-0001",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1001,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0002",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1001,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0003",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1002,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0004",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1002,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0005",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1003,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0006",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1003,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0007",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1004,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0008",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1004,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0009",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1005,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0010",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1005,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0011",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1006,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0012",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1006,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0013",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1007,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0014",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1007,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0015",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1008,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0016",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1008,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0017",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1009,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0018",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1009,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0019",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1010,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "zeek-mb-0020",
+      "telemetry_origin": "zeek",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_id_native_uid": "CYRG602nOTmGnwzvtd",
+        "event_type": "modbus",
+        "src_ip": "172.19.0.2",
+        "src_port": 502,
+        "dst_ip": "172.19.0.1",
+        "dst_port": 42016,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "CYRG602nOTmGnwzvtd",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1010,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "response"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0001",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0002",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1001,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0003",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0004",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0005",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:35Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1002,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0006",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0007",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1003,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0008",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0009",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0010",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1004,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0011",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0012",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0013",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1005,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0014",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0015",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1006,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0016",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0017",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0018",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:36Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1007,
+          "function_code": 1,
+          "function_name": "Read Coils",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0019",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0020",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0021",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1008,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0022",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0023",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1009,
+          "function_code": 4,
+          "function_name": "Read Input Registers",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0024",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0025",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001003,
+          "signature": "OT VISIBILITY Modbus/TCP Write Single Register (FC06) observed"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0026",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0027",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1010,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "request"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0028",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    },
+    {
+      "event_id": "suri-evt-0029",
+      "telemetry_origin": "suricata",
+      "timestamp": "2026-12-20T12:43:37Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "172.19.0.1",
+        "src_port": 42016,
+        "dst_ip": "172.19.0.2",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": [],
+        "correlation_ref": "2197280462235561",
+        "suricata_visibility": {
+          "signature_id": 9001001,
+          "signature": "OT VISIBILITY Modbus/TCP traffic to cell PLC"
+        }
+      }
+    }
+  ]
+}

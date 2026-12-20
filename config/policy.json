@@ -1,0 +1,30 @@
+{
+  "policy_version": "1.0",
+  "timezone": "UTC",
+  "modbus_write_policy": {
+    "protected_plc_ips": ["10.20.40.10"],
+    "protected_port": 502,
+    "controlled_write_function_codes": [5, 6, 15, 16],
+    "authorized_write_sources": ["10.20.40.30"],
+    "maintenance_window_utc": {
+      "start_time": "02:00:00",
+      "end_time": "04:00:00",
+      "start_inclusive": true,
+      "end_exclusive": true,
+      "description": "Daily UTC maintenance window [02:00:00Z, 04:00:00Z)."
+    }
+  },
+  "modbus_read_baseline": {
+    "authorized_read_sources": ["10.20.40.20", "10.20.40.30"],
+    "read_function_codes": [1, 2, 3, 4]
+  },
+  "discovery_policy": {
+    "approved_inventory_sources": ["10.20.40.40"],
+    "approved_inventory_targets": ["10.20.40.10", "10.20.40.20", "10.20.40.30"],
+    "approved_inventory_ports": [502],
+    "window_seconds": 60,
+    "unique_target_ips_threshold": 3,
+    "unique_target_ports_threshold": 3,
+    "description": "Alert on non-inventory hosts probing >= 3 distinct IPs or >= 3 distinct ports within 60s, or inventory host exceeding its approved target/port baseline."
+  }
+}

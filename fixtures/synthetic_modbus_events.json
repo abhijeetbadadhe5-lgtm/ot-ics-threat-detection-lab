@@ -1,0 +1,477 @@
+{
+  "dataset_id": "ot-biw-synthetic-fixtures-v1",
+  "timezone": "UTC",
+  "description": "Labeled synthetic Modbus/TCP and connection fixtures for CELL-BIW-02. Detection logic consumes only event_id, telemetry_origin, timestamp, and telemetry.",
+  "events": [
+    {
+      "event_id": "syn-evt-0001",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:15:00Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.20",
+        "src_port": 51420,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0002"],
+        "correlation_ref": "ref-hmi-poll-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1041,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "request",
+          "register_address": 40001,
+          "quantity": 4
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "normal_hmi_polling",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "Normal production read-only HMI polling from hmi-biw-01 to plc-biw-conv-01."
+      }
+    },
+    {
+      "event_id": "syn-evt-0002",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:15:00Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.10",
+        "src_port": 502,
+        "dst_ip": "10.20.40.20",
+        "dst_port": 51420,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0001"],
+        "correlation_ref": "ref-hmi-poll-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 1041,
+          "function_code": 3,
+          "function_name": "Read Holding Registers",
+          "direction": "response",
+          "register_address": 40001,
+          "quantity": 4
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "normal_hmi_polling",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "PLC response corresponding to HMI polling request syn-evt-0001."
+      }
+    },
+    {
+      "event_id": "syn-evt-0003",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T02:30:00Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.30",
+        "src_port": 52110,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0004"],
+        "correlation_ref": "ref-maint-write-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 2001,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "request",
+          "register_address": 40001,
+          "value": 1250
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "approved_maintenance_write",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "Authorized engineering workstation ews-biw-01 updating conveyor speed register during UTC maintenance window (02:00-04:00Z)."
+      }
+    },
+    {
+      "event_id": "syn-evt-0004",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T02:30:00Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.10",
+        "src_port": 502,
+        "dst_ip": "10.20.40.30",
+        "dst_port": 52110,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0003"],
+        "correlation_ref": "ref-maint-write-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 2001,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "response",
+          "register_address": 40001,
+          "value": 1250
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "approved_maintenance_write",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "PLC confirmation response for approved maintenance write syn-evt-0003."
+      }
+    },
+    {
+      "event_id": "syn-evt-0005",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T02:45:12Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.99",
+        "src_port": 55312,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0006"],
+        "correlation_ref": "ref-unauth-src-write-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 3001,
+          "function_code": 5,
+          "function_name": "Write Single Coil",
+          "direction": "request",
+          "coil_address": 1,
+          "value": 0
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "write_unexpected_source",
+        "expected_alert": true,
+        "expected_rule": "modbus_unauthorized_write",
+        "expected_disposition": "suspicious",
+        "notes": "Write Single Coil from unregistered IP 10.20.40.99 during maintenance window; isolates unexpected source violation."
+      }
+    },
+    {
+      "event_id": "syn-evt-0006",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T02:45:12Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.10",
+        "src_port": 502,
+        "dst_ip": "10.20.40.99",
+        "dst_port": 55312,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0005"],
+        "correlation_ref": "ref-unauth-src-write-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 3001,
+          "function_code": 5,
+          "function_name": "Write Single Coil",
+          "direction": "response",
+          "coil_address": 1,
+          "value": 0
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "write_unexpected_source",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "suspicious",
+        "notes": "PLC echo response showing controller acknowledged unauthorized coil write syn-evt-0005."
+      }
+    },
+    {
+      "event_id": "syn-evt-0007",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:22:10Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.30",
+        "src_port": 52490,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0008"],
+        "correlation_ref": "ref-out-of-window-write-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 4001,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "request",
+          "register_address": 40001,
+          "value": 1800
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "write_outside_maintenance_window",
+        "expected_alert": true,
+        "expected_rule": "modbus_unauthorized_write",
+        "expected_disposition": "suspicious",
+        "notes": "Write Single Register from allowlisted ews-biw-01 (10.20.40.30) during production hours outside 02:00-04:00Z window."
+      }
+    },
+    {
+      "event_id": "syn-evt-0008",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:22:10Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.10",
+        "src_port": 502,
+        "dst_ip": "10.20.40.30",
+        "dst_port": 52490,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0007"],
+        "correlation_ref": "ref-out-of-window-write-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 4001,
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "direction": "response",
+          "register_address": 40001,
+          "value": 1800
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "write_outside_maintenance_window",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "suspicious",
+        "notes": "PLC confirmation response for out-of-window write syn-evt-0007."
+      }
+    },
+    {
+      "event_id": "syn-evt-0009",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T01:00:00Z",
+      "telemetry": {
+        "event_type": "modbus",
+        "src_ip": "10.20.40.40",
+        "src_port": 49101,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 502,
+        "protocol": "modbus_tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0010", "syn-evt-0011"],
+        "correlation_ref": "ref-inv-census-001",
+        "modbus": {
+          "unit_id": 1,
+          "transaction_id": 5001,
+          "function_code": 43,
+          "function_name": "Read Device Identification",
+          "direction": "request"
+        }
+      },
+      "fixture_metadata": {
+        "scenario": "approved_inventory_activity",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "Scheduled census from approved inventory host inv-ot-01 (10.20.40.40) querying plc-biw-conv-01."
+      }
+    },
+    {
+      "event_id": "syn-evt-0010",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T01:00:02Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.40",
+        "src_port": 49102,
+        "dst_ip": "10.20.40.20",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "REJ",
+        "related_event_ids": ["syn-evt-0009", "syn-evt-0011"],
+        "correlation_ref": "ref-inv-census-001"
+      },
+      "fixture_metadata": {
+        "scenario": "approved_inventory_activity",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "Scheduled census baseline check from inv-ot-01 against allowlisted hmi-biw-01."
+      }
+    },
+    {
+      "event_id": "syn-evt-0011",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T01:00:04Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.40",
+        "src_port": 49103,
+        "dst_ip": "10.20.40.30",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "REJ",
+        "related_event_ids": ["syn-evt-0009", "syn-evt-0010"],
+        "correlation_ref": "ref-inv-census-001"
+      },
+      "fixture_metadata": {
+        "scenario": "approved_inventory_activity",
+        "expected_alert": false,
+        "expected_rule": null,
+        "expected_disposition": "benign",
+        "notes": "Scheduled census baseline check from inv-ot-01 against allowlisted ews-biw-01."
+      }
+    },
+    {
+      "event_id": "syn-evt-0012",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:30:01Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.155",
+        "src_port": 60101,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "SF",
+        "related_event_ids": ["syn-evt-0013", "syn-evt-0014", "syn-evt-0015", "syn-evt-0016", "syn-evt-0017"],
+        "correlation_ref": "ref-disc-sweep-001"
+      },
+      "fixture_metadata": {
+        "scenario": "unexpected_discovery_activity",
+        "expected_alert": true,
+        "expected_rule": "unexpected_ot_discovery",
+        "expected_disposition": "suspicious",
+        "notes": "Unapproved host 10.20.40.155 probing Modbus/TCP (502) on plc-biw-conv-01 as part of rapid multi-host/port sweep."
+      }
+    },
+    {
+      "event_id": "syn-evt-0013",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:30:02Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.155",
+        "src_port": 60102,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 102,
+        "protocol": "tcp",
+        "conn_state": "REJ",
+        "related_event_ids": ["syn-evt-0012", "syn-evt-0014", "syn-evt-0015", "syn-evt-0016", "syn-evt-0017"],
+        "correlation_ref": "ref-disc-sweep-001"
+      },
+      "fixture_metadata": {
+        "scenario": "unexpected_discovery_activity",
+        "expected_alert": true,
+        "expected_rule": "unexpected_ot_discovery",
+        "expected_disposition": "suspicious",
+        "notes": "Unapproved host 10.20.40.155 probing S7comm port 102 on plc-biw-conv-01."
+      }
+    },
+    {
+      "event_id": "syn-evt-0014",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:30:03Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.155",
+        "src_port": 60103,
+        "dst_ip": "10.20.40.10",
+        "dst_port": 44818,
+        "protocol": "tcp",
+        "conn_state": "REJ",
+        "related_event_ids": ["syn-evt-0012", "syn-evt-0013", "syn-evt-0015", "syn-evt-0016", "syn-evt-0017"],
+        "correlation_ref": "ref-disc-sweep-001"
+      },
+      "fixture_metadata": {
+        "scenario": "unexpected_discovery_activity",
+        "expected_alert": true,
+        "expected_rule": "unexpected_ot_discovery",
+        "expected_disposition": "suspicious",
+        "notes": "Unapproved host 10.20.40.155 probing EtherNet/IP port 44818 on plc-biw-conv-01."
+      }
+    },
+    {
+      "event_id": "syn-evt-0015",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:30:04Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.155",
+        "src_port": 60104,
+        "dst_ip": "10.20.40.11",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "S0",
+        "related_event_ids": ["syn-evt-0012", "syn-evt-0013", "syn-evt-0014", "syn-evt-0016", "syn-evt-0017"],
+        "correlation_ref": "ref-disc-sweep-001"
+      },
+      "fixture_metadata": {
+        "scenario": "unexpected_discovery_activity",
+        "expected_alert": true,
+        "expected_rule": "unexpected_ot_discovery",
+        "expected_disposition": "suspicious",
+        "notes": "Unapproved host 10.20.40.155 probing unallocated OT IP 10.20.40.11:502."
+      }
+    },
+    {
+      "event_id": "syn-evt-0016",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:30:05Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.155",
+        "src_port": 60105,
+        "dst_ip": "10.20.40.12",
+        "dst_port": 502,
+        "protocol": "tcp",
+        "conn_state": "S0",
+        "related_event_ids": ["syn-evt-0012", "syn-evt-0013", "syn-evt-0014", "syn-evt-0015", "syn-evt-0017"],
+        "correlation_ref": "ref-disc-sweep-001"
+      },
+      "fixture_metadata": {
+        "scenario": "unexpected_discovery_activity",
+        "expected_alert": true,
+        "expected_rule": "unexpected_ot_discovery",
+        "expected_disposition": "suspicious",
+        "notes": "Unapproved host 10.20.40.155 probing unallocated OT IP 10.20.40.12:502."
+      }
+    },
+    {
+      "event_id": "syn-evt-0017",
+      "telemetry_origin": "synthetic",
+      "timestamp": "2026-10-14T14:30:06Z",
+      "telemetry": {
+        "event_type": "network_conn",
+        "src_ip": "10.20.40.155",
+        "src_port": 60106,
+        "dst_ip": "10.20.40.20",
+        "dst_port": 22,
+        "protocol": "tcp",
+        "conn_state": "REJ",
+        "related_event_ids": ["syn-evt-0012", "syn-evt-0013", "syn-evt-0014", "syn-evt-0015", "syn-evt-0016"],
+        "correlation_ref": "ref-disc-sweep-001"
+      },
+      "fixture_metadata": {
+        "scenario": "unexpected_discovery_activity",
+        "expected_alert": true,
+        "expected_rule": "unexpected_ot_discovery",
+        "expected_disposition": "suspicious",
+        "notes": "Unapproved host 10.20.40.155 probing SSH port 22 on hmi-biw-01."
+      }
+    }
+  ]
+}
