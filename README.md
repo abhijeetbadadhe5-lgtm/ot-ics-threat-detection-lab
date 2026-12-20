@@ -1,14 +1,58 @@
-# OT/ICS Threat Detection Lab — Modbus/TCP Monitoring and SOC Triage
+<div align="center">
 
-## Project Overview
+# 🛡️ OT/ICS Threat Detection Lab
 
-A self-contained, reproducible defensive OT/ICS monitoring portfolio lab built around a fictional automotive Body-in-White (BiW) conveyor cell (`CELL-BIW-02`). It demonstrates how an OT SOC analyst traces a Modbus/TCP alert from Kibana down to the supporting network/protocol evidence, evaluates controller acknowledgment vs. physical process uncertainty, maps evidence to MITRE ATT&CK for ICS, and escalates safely to Plant Operations.
+### A reproducible defensive monitoring and SOC triage workspace for Modbus/TCP environments
 
-> **Disclaimer:** All plant names, cell identifiers, hostnames, and IP addresses (`10.20.40.0/24`) are fictional. No employer data or active attack tooling is included. The offline demo runs from a clean checkout with Python 3 standard library only—no Docker, OpenPLC, or live SIEM required.
+**Validate OT telemetry · Isolate protocol visibility vs. policy · Map MITRE ATT&CK for ICS · Triage alerts in Kibana**
+
+![Python 3.15](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)
+![Modbus/TCP](https://img.shields.io/badge/Protocol-Modbus%2FTCP-1F6FEB)
+![Zeek 7.0.5](https://img.shields.io/badge/Zeek-7.0.5-008080)
+![Suricata 7.0.8](https://img.shields.io/badge/Suricata-7.0.8-D9534F)
+![Elasticsearch 8.15.3](https://img.shields.io/badge/Elasticsearch-8.15.3-005571?logo=elasticsearch&logoColor=white)
+![Kibana 8.15.3](https://img.shields.io/badge/Kibana-8.15.3-005571?logo=kibana&logoColor=white)
+![OpenPLC v3](https://img.shields.io/badge/OpenPLC-v3-2E7D32)
+![Status](https://img.shields.io/badge/Status-Local%20Demo%20%7C%20Verified-brightgreen)
+
+**[Overview](#overview) · [Features](#key-features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Setup](#getting-started) · [Triage](#end-to-end-alert-triage-walkthrough)**
+
+</div>
 
 ---
 
-## Cell Topology & Baseline Policy
+## Overview
+
+**OT/ICS Threat Detection Lab** is a self-contained, defensive industrial cybersecurity lab centered on a fictional automotive Body-in-White conveyor cell (`CELL-BIW-02`). Because Modbus/TCP (`TCP/502`) has no native authentication or authorization, any host reaching a PLC can issue coil or register writes. This project demonstrates how an OT Security Operations Center (SOC) separates expected HMI polling from unauthorized control writes and network discovery—allowing a reviewer to follow a single alert from **Kibana -> supporting telemetry -> Wireshark/Zeek packet evidence -> an operational escalation to Plant Operations**.
+
+> **Scope & Disclaimer:** All plant names, cell identifiers, hostnames, and IP addresses (`10.20.40.0/24`) are fictional. No employer data or active attack tooling is included. The offline demo runs from a clean checkout using Python 3's standard library only—no Docker, OpenPLC, or live SIEM required.
+
+## Key features
+
+| Capability | What the lab provides |
+| --- | --- |
+| 📄 Labeled OT fixtures | `17` fixed-UTC events across `6` scenarios with strict isolation between `telemetry` and `fixture_metadata` (`0` label leakage). |
+| 🔎 Passive sensor pipeline | Offline PCAP replay with pinned Zeek `7.0.5` (`conn.log`, `modbus.log`) and Suricata `7.0.8` (`eve.json`), kept strictly distinct from synthetic fixtures. |
+| 🛡️ Visibility vs. policy | Suricata rules (`sid:9001001–9001004`) provide stateless protocol visibility while context-aware policy runs in one Python detection layer to avoid double-counting. |
+| 🎯 MITRE ATT&CK for ICS | Maps unauthorized Modbus writes to `T1692.001` and distinguishes multi-host discovery (`T0846`) from single-host port scans (`T0846.001`), tagging `fixture_validation` vs. `pcap_validation`. |
+| 📊 Kibana SOC triage | Single-node Elasticsearch + Kibana `8.15.3` stack with idempotent `_id` ingestion, alert timeline, origin breakdown, and `correlation_ref` evidence pivoting. |
+| ⚙️ Isolated OpenPLC baseline | Runs an IEC 61131-3 conveyor program (`ConveyorCellControl`) in OpenPLC v3 with a benign stdlib Modbus/TCP client to verify zero false positives on normal operations. |
+
+## Screenshots
+
+Captured directly from the running Kibana `8.15.3` and OpenPLC v3 instances on Windows.
+
+### Kibana OT/ICS SOC triage dashboard
+
+![Kibana OT/ICS SOC Triage Dashboard showing alert timeline, origin breakdown, triage table, and supporting telemetry](docs/screenshots/kibana_triage_dashboard.png)
+
+| Evidence filter (`alrt-write-2328db3e4988`) | OpenPLC v3 conveyor runtime (`ConveyorCellControl`) |
+| :---: | :---: |
+| ![Kibana filtered view isolating alrt-write-2328db3e4988 with request syn-evt-0005 and response syn-evt-0006](docs/screenshots/kibana_evidence_filter.png) | ![OpenPLC v3 dashboard running ConveyorCellControl on Modbus/TCP port 502](docs/screenshots/openplc_running.png) |
+
+## Architecture
+
+### Cell network & policy topology
 
 ```mermaid
 flowchart LR
@@ -29,117 +73,132 @@ flowchart LR
     SW --> PLC
 ```
 
-Full asset inventory, UTC timezone standard, and maintenance policy: [docs/topology.md](docs/topology.md).
+### Detection & triage pipeline
 
----
+```mermaid
+flowchart LR
+    SRC1["Synthetic Fixtures<br/>(telemetry_origin: synthetic)"] --> NORM["Sanitized Normalized Telemetry<br/>(Labels Stripped)"]
+    PLC_LIVE["OpenPLC v3 + Benign Client<br/>(benign_openplc.pcap)"] --> SENS["Zeek 7.0.5 + Suricata 7.0.8<br/>(Native Logs)"]
+    SENS --> NORM
+    NORM --> DET["Python Detection Engine<br/>(Policy + Discovery + Dedup)"]
+    DET --> ES["Elasticsearch 8.15.3<br/>(ot-alerts & ot-telemetry)"]
+    ES --> KBN["Kibana 8.15.3<br/>(SOC Triage Dashboard)"]
+```
 
-## Quick Start (Offline Clean Checkout)
+## Technology stack
 
-Run from the repository root in Windows PowerShell (zero third-party Python dependencies):
+| Layer | Technology |
+| --- | --- |
+| OT Simulation | OpenPLC v3 (IEC 61131-3 Structured Text), stdlib Modbus/TCP client |
+| Passive Sensors | Zeek `7.0.5` (`conn.log`, `modbus.log`), Suricata `7.0.8` (`eve.json`) |
+| Detection & Validation | Python `3.15` (standard library only), `unittest` (`24` automated tests) |
+| SIEM & Visualization | Elasticsearch `8.15.3`, Kibana `8.15.3` (Saved Objects NDJSON) |
+| Packaging & Host | Docker Desktop (`Docker Compose`), Windows PowerShell 5.1 |
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| [`config/`](config/) | Cell asset inventory ([`assets.json`](config/assets.json)) and UTC maintenance/discovery policy ([`policy.json`](config/policy.json)) |
+| [`fixtures/`](fixtures/) | Schema specification ([`schema.json`](fixtures/schema.json)) and labeled synthetic events ([`synthetic_modbus_events.json`](fixtures/synthetic_modbus_events.json)) |
+| [`sensors/`](sensors/) | Pinned Zeek/Suricata offline runner, visibility rules, and native-to-normalized parser ([`normalize_sensors.py`](sensors/normalize_sensors.py)) |
+| [`detections/`](detections/) | Context-aware detection engine ([`engine.py`](detections/engine.py)), deduplicating CLI ([`run_detections.py`](detections/run_detections.py)), and alert output |
+| [`siem/`](siem/) | Single-node ELK `8.15.3` compose, index templates, idempotent bulk ingest ([`ingest_to_es.py`](siem/ingest_to_es.py)), and Kibana dashboard NDJSON |
+| [`openplc/`](openplc/) | Isolated OpenPLC v3 compose, conveyor ST program ([`conveyor_cell.st`](openplc/conveyor_cell.st)), tag map, and benign Modbus/TCP client |
+| [`docs/`](docs/) | Topology, sensor architecture, packet walkthrough, detection validation, incident report, and live screenshots |
+| [`validation/`](validation/) | Fixture validator CLI ([`load_and_validate.py`](validation/load_and_validate.py)) and `24` unit tests across all 5 milestones |
+
+## Detection logic in plain English
+
+1. **Unauthorized Modbus Write (`modbus_unauthorized_write` → MITRE `T1692.001`):**
+   Watches Modbus write commands (`FC 05, 06, 15, 16`) sent to `plc-biw-conv-01` (`10.20.40.10:502`). Normal HMI polling (`FC 01, 03, 04`) and authorized engineering writes from `10.20.40.30` during the daily UTC maintenance window `[02:00:00Z, 04:00:00Z)` stay quiet. Any write from an unexpected IP or outside that UTC window triggers an alert paired with the PLC's response event.
+2. **Unexpected OT Discovery (`unexpected_ot_discovery` → MITRE `T0846` / `T0846.001`):**
+   Allows the scheduled inventory host (`10.20.40.40`) to check the three documented cell hosts on port `502`. Alerts when any unapproved host probes `>= 3` target IPs (`T0846`) or `>= 3` ports on a single host (`T0846.001`) within `60s`, or when the inventory host deviates from its baseline.
+
+## Getting started
+
+### Option 1: Offline clean checkout (Python 3 only, no Docker required)
+
+Run from the repository root in Windows PowerShell:
 
 ```powershell
 # 1. Validate synthetic fixture schema, unique IDs, and label isolation
 python .\validation\load_and_validate.py
 
-# 2. Normalize native sensor logs if present (never substitutes synthetic fixtures)
+# 2. Check native sensor pipeline (never substitutes synthetic fixtures)
 python .\sensors\normalize_sensors.py
 
-# 3. Run detections twice to confirm idempotent deduplication
+# 3. Run detections twice to confirm idempotent deduplication (3 alerts total)
 python .\detections\run_detections.py --reset-output
 python .\detections\run_detections.py
 
-# 4. Generate and verify the Elasticsearch bulk ingest payload offline
+# 4. Build and verify the Elasticsearch bulk ingest payload offline
 python .\siem\ingest_to_es.py --dry-run
 
-# 5. Run the complete validation test suite (Milestones 1–5)
+# 5. Run all 24 validation unit tests
 python -m unittest discover -s .\validation -v
 ```
 
-### Live Container Workflows (Docker Desktop Verified)
+### Option 2: Live stack (OpenPLC + Zeek/Suricata + Elasticsearch + Kibana)
 
-- **Single-node Elasticsearch & Kibana (`8.15.3`):**
-  ```powershell
-  docker compose -f .\siem\docker-compose.yml up -d
-  python .\siem\ingest_to_es.py --import-dashboard
-  ```
-- **Offline Zeek (`7.0.5`) & Suricata (`7.0.8`) PCAP Analysis:**
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File .\sensors\run_offline_sensors.ps1 -PcapPath .\sensors\native\benign_openplc.pcap
-  python .\sensors\normalize_sensors.py --require-native
-  python .\detections\run_detections.py --input .\sensors\normalized\sensor_events.json --output .\detections\output\openplc_baseline_alerts.json --reset-output
-  ```
-- **Isolated OpenPLC Conveyor Baseline (`ot-lab-openplc:v3`):**
-  ```powershell
-  docker compose -f .\openplc\docker-compose.yml up -d --build
-  python .\openplc\benign_modbus_client.py --host 127.0.0.1 --port 1502 --poll-cycles 3 --approved-setpoint 1300
-  ```
+Requires Docker Desktop. Start the SIEM and OpenPLC containers:
 
----
+```powershell
+docker compose -f .\siem\docker-compose.yml up -d
+docker compose -f .\openplc\docker-compose.yml up -d --build
+```
 
-## Detection Logic in Plain English
+Run benign OpenPLC polling, replay the PCAP through Zeek `7.0.5` and Suricata `7.0.8`, and ingest into Elasticsearch + Kibana:
 
-Modbus/TCP has no built-in login or authorization—any device that can reach port `502` on a PLC can send a command that stops a motor or changes a speed setpoint. Instead of alerting on *all* Modbus traffic (which would flood analysts with normal HMI polling), this lab puts **stateless protocol visibility** in Suricata (`ot-modbus-visibility.rules`) and **context-aware policy rules** in one detection layer (`detections/engine.py`) so each incident produces a single, explainable alert:
+```powershell
+python .\openplc\benign_modbus_client.py --host 127.0.0.1 --port 1502 --poll-cycles 3 --approved-setpoint 1300
+powershell -ExecutionPolicy Bypass -File .\sensors\run_offline_sensors.ps1 -PcapPath .\sensors\native\benign_openplc.pcap
+python .\sensors\normalize_sensors.py --require-native
+python .\detections\run_detections.py --input .\sensors\normalized\sensor_events.json --output .\detections\output\openplc_baseline_alerts.json --reset-output
+python .\siem\ingest_to_es.py --import-dashboard
+```
 
-1. **Unauthorized Modbus Write (`modbus_unauthorized_write` -> MITRE `T1692.001`):**
-   Watches Modbus write commands (`FC 05, 06, 15, 16`) sent to `plc-biw-conv-01` (`10.20.40.10:502`). It stays quiet when the engineering workstation (`10.20.40.30`) writes during the daily UTC maintenance window (`02:00:00Z–04:00:00Z`), and alerts if **either** an unexpected IP writes **or** the engineering workstation writes outside the maintenance window.
-2. **Unexpected OT Discovery (`unexpected_ot_discovery` -> MITRE `T0846` / `T0846.001`):**
-   Knows the approved inventory collector (`10.20.40.40`) is allowed to check the three documented cell hosts on port `502`. It alerts when any unapproved host probes `>= 3` IPs or `>= 3` ports on a host within `60s`, or when the inventory host itself leaves its baseline. `T0846` is used for multi-host discovery; `T0846.001` is attached **only** when the evidence specifically shows a multi-port scan on a host.
+- **OpenPLC Web UI:** `http://127.0.0.1:8080` (username: `openplc`, password: `openplc`)
+- **Kibana Triage Dashboard:** `http://127.0.0.1:5601/app/dashboards#/view/ot-soc-triage-dashboard` (no login required locally)
 
----
+## End-to-end alert triage walkthrough
 
-## End-to-End Alert Triage Walkthrough
+1. **Alert (`ot-alerts`):** `alrt-write-2328db3e4988` fires at `2026-10-14T02:45:12Z` (`rule_name`: *Unauthorized Modbus Write Policy Violation*, `source_ip`: `10.20.40.99`, `affected_plc_ip`: `10.20.40.10`, `evidence_event_ids`: `["syn-evt-0005", "syn-evt-0006"]`).
+2. **Evidence Pivot (`ot-telemetry`):** Filtering Kibana on `correlation_ref: "ref-unauth-src-write-001" or telemetry.correlation_ref: "ref-unauth-src-write-001"` links `syn-evt-0005` (`FC 05` Write Single Coil, `coil 1 = 0`, `Transaction ID: 3001`) to `syn-evt-0006` (the PLC's echoed `FC 05` response).
+3. **Packet Reference:** [`docs/packet_walkthrough.md`](docs/packet_walkthrough.md) explains how Wireshark MBAP headers (`Transaction Identifier`, `Protocol Identifier: 0x0000`, `Unit Identifier`) and PDU fields map to Zeek `modbus.log`.
+4. **Incident Report & Escalation:** [`docs/incident_report.md`](docs/incident_report.md) separates what telemetry proves, confirms controller protocol acceptance (`syn-evt-0006`), notes that physical conveyor state is **not independently verified**, and asks Plant Operations a targeted verification question before taking containment action.
 
-1. **Alert (`detections/output/alerts.json` / Kibana `ot-alerts`):**
-   `alrt-write-2328db3e4988` fires at `2026-10-14T02:45:12Z` (`rule_name`: *Unauthorized Modbus Write Policy Violation*, `source_ip`: `10.20.40.99`, `affected_plc_ip`: `10.20.40.10`, `telemetry_origin`: `synthetic`, `evidence_event_ids`: `["syn-evt-0005", "syn-evt-0006"]`, `correlation_ref`: `ref-unauth-src-write-001`).
-2. **Supporting Telemetry (`ot-telemetry`):**
-   Filtering Kibana on `correlation_ref: "ref-unauth-src-write-001" or telemetry.correlation_ref: "ref-unauth-src-write-001"` links `syn-evt-0005` (`10.20.40.99:55312 -> 10.20.40.10:502`, `FC 05` Write Single Coil, `coil 1 = 0`, `Transaction ID: 3001`) to `syn-evt-0006` (the PLC's echoed `FC 05` response on `Transaction ID: 3001`).
-3. **Packet & Sensor Reference:**
-   [docs/packet_walkthrough.md](docs/packet_walkthrough.md) shows how `Transaction Identifier`, `Protocol Identifier (0x0000)`, `Unit Identifier`, and `Function Code` align in Wireshark and Zeek `modbus.log`.
-4. **Incident Report & Operations Escalation:**
-   [docs/incident_report.md](docs/incident_report.md) separates **what telemetry shows** (command sent), **controller response** (`syn-evt-0006` confirmed protocol acceptance), and **unverified physical state** (whether the conveyor physically stopped), ending with a targeted verification question for Plant Operations before taking containment action.
+## Validation results
 
----
+| Check | Basis | Observed result |
+| --- | --- | --- |
+| Fixture schema & label isolation | Offline synthetic suite (`17` events, `6` scenarios) | `VALIDATION PASSED` (`17` unique IDs, `0` label leaks) |
+| Policy & discovery detections | `fixture_validation` (`strip_labels` enforced) | `3` deduplicated alerts; `0` alerts on quiet baselines |
+| Live OpenPLC + Zeek `7.0.5` + Suricata `7.0.8` | Live container PCAP (`benign_openplc.pcap`, `50` events) | `suricata -T` passed (`4` rules); `sid:9001001`/`9001003` logged; `0` policy alerts |
+| Live Elasticsearch & Kibana `8.15.3` | Local Docker containers (`9200` / `5601`) | `70` docs indexed (`3` alerts + `67` telemetry); `7` saved objects imported; filter verified |
+| Automated test suite | `unittest discover -s .\validation -v` | `Ran 24 tests` — `OK` (`0` failures, `0` skipped) |
 
-## Validation Results
+### Three-minute interview demo script
 
-| Check | Basis | Observed Result |
-| :--- | :--- | :--- |
-| Fixture schema, unique IDs & label isolation (`load_and_validate.py`) | Offline synthetic fixtures (`17` events, `6` scenarios) | `VALIDATION PASSED` (`17` unique IDs, `0` label leaks) |
-| Policy & discovery detections (`run_detections.py`) | Offline `fixture_validation` (`strip_labels` enforced) | `3` alerts (`alrt-write-2328db3e4988`, `alrt-write-5ba4aa3c853e`, `alrt-disc-b277cac79d2f`); `0` alerts on quiet scenarios; `0` duplicates on repeat run |
-| Live OpenPLC v3 baseline + Zeek `7.0.5` + Suricata `7.0.8` (`benign_openplc.pcap`) | Live container PCAP capture (`10` Modbus transactions -> `50` normalized events) | `suricata -T` passed (`4` rules, `0` failed); `sid:9001001` & `sid:9001003` logged; `0` policy alerts on benign baseline |
-| Live Elasticsearch & Kibana (`8.15.3`) ingest + dashboard filter | Live local containers (`http://127.0.0.1:9200`, `http://127.0.0.1:5601`) | `70` items indexed idempotently (`3` `ot-alerts`, `67` `ot-telemetry`); `7` Kibana saved objects imported; evidence filter verified (`alrt-write-2328db3e4988` -> `syn-evt-0005`/`syn-evt-0006`) |
-| Automated unit test suite (`unittest discover -s .\validation -v`) | Offline fixtures, UTC boundary `[02:00:00, 04:00:00)`, Zeek 7/Suricata 7 parsers, Kibana NDJSON, bulk dry-run, OpenPLC loopback wire framing | All unit tests passing (`OK`) |
+- **0:00 – 0:45 | Cell topology & visibility boundary:** Walk through [`docs/topology.md`](docs/topology.md) and explain why Suricata logs stateless Modbus visibility while policy checks live in one Python detection layer.
+- **0:45 – 1:45 | Offline & OpenPLC validation:** Run `load_and_validate.py` and `run_detections.py` twice to prove zero label leakage, UTC boundary precision, and alert deduplication alongside the quiet `benign_openplc.pcap` baseline.
+- **1:45 – 2:30 | Kibana alert-to-evidence pivot:** Show `alrt-write-2328db3e4988` filtered down to `syn-evt-0005` (`FC 05` request) and `syn-evt-0006` (echoed PLC response) via `correlation_ref`.
+- **2:30 – 3:00 | Safe OT incident disposition:** Present [`docs/incident_report.md`](docs/incident_report.md)—explaining why protocol acknowledgment does not prove physical conveyor state and why Plant Operations verifies the cell before network isolation.
 
----
+## Project scope and limitations
 
-## Screenshots (Captured from Live Kibana `8.15.3` & OpenPLC v3)
+- **Local lab scope:** Elasticsearch and Kibana run with security disabled (`xpack.security.enabled=false`) for local demonstration only; production deployments require TLS, RBAC, and network segmentation.
+- **No native Modbus authentication:** IP allowlists assume network-layer integrity inside `10.20.40.0/24`.
+- **Docker bridge NAT on live capture:** Host-to-OpenPLC test traffic traverses Docker bridge NAT (`172.19.0.1 -> 172.19.0.2:502`), so [`suricata-offline.yaml`](sensors/suricata/suricata-offline.yaml) includes `172.16.0.0/12` in `PLC_SERVERS` alongside `10.20.40.10`.
+- **Single-cell model:** Tag mappings ([`openplc/tag_map.json`](openplc/tag_map.json)) and thresholds target one cell (`CELL-BIW-02`).
 
-### Kibana OT/ICS SOC Triage Dashboard
-![Kibana OT/ICS SOC Triage Dashboard](docs/screenshots/kibana_triage_dashboard.png)
+## Author
 
-### Kibana Evidence Filter (`alrt-write-2328db3e4988` -> `syn-evt-0005` & `syn-evt-0006`)
-![Kibana Evidence Filter for alrt-write-2328db3e4988](docs/screenshots/kibana_evidence_filter.png)
+**Abhijeet Badadhe**  
+Cybersecurity student and developer
 
-### OpenPLC v3 Conveyor Baseline Runtime (`ConveyorCellControl`)
-![OpenPLC v3 ConveyorCellControl Running](docs/screenshots/openplc_running.png)
+[GitHub profile](https://github.com/abhijeetbadadhe5-lgtm) · [OT/ICS Threat Detection Lab](https://github.com/abhijeetbadadhe5-lgtm/ot-ics-threat-detection-lab)
 
 ---
 
-## Known Limitations
-
-- **No Native Modbus Authentication:** Because Modbus/TCP lacks cryptographic identity, IP allowlists (`config/policy.json`) assume network-layer integrity (no IP spoofing inside `10.20.40.0/24`).
-- **NATed Docker Bridge IPs on Live OpenPLC Capture:** When `benign_modbus_client.py` connects from the Windows host to `127.0.0.1:1502`, Docker bridge NAT maps the session to `172.19.0.1 -> 172.19.0.2:502`, so `suricata-offline.yaml` includes `172.16.0.0/12` in `PLC_SERVERS` alongside `10.20.40.10`.
-- **Single-Cell Scope:** Thresholds and tag mappings (`openplc/tag_map.json`) model one conveyor cell (`CELL-BIW-02`) and would be parameterized per cell in a multi-line plant deployment.
-
----
-
-## Three-Minute Interview Demo Script
-
-- **0:00 – 0:45 | Architecture & Why OT Differs from IT:**
-  Show the Mermaid diagram in [docs/topology.md](docs/topology.md). Explain `hmi-biw-01` (read-only), `ews-biw-01` (write-allowed only during `02:00–04:00Z`), `inv-ot-01` (approved census), and `plc-biw-conv-01`. Highlight why Suricata provides stateless protocol visibility (`ot-modbus-visibility.rules`) while context-dependent policy lives in one Python detection engine to avoid double-counting.
-- **0:45 – 1:45 | Live Offline & OpenPLC Sensor Validation:**
-  Run `python .\validation\load_and_validate.py` and `python .\detections\run_detections.py`. Point out that `fixture_metadata` is stripped before detection runs, `3` deterministic alerts are produced (`0` on quiet baselines, `0` duplicates on re-run), and show the live OpenPLC baseline (`benign_openplc.pcap` -> Zeek `modbus.log` + Suricata `eve.json` -> `0` alerts).
-- **1:45 – 2:30 | Triage Pivot in Kibana (Alert -> Telemetry -> Packet):**
-  Show `docs/screenshots/kibana_evidence_filter.png` (or live Kibana at `http://localhost:5601`), pivot from `alrt-write-2328db3e4988` via `correlation_ref: "ref-unauth-src-write-001"` to `syn-evt-0005` (`FC 05` request) and `syn-evt-0006` (echoed PLC response, `Transaction ID: 3001`), and reference [docs/packet_walkthrough.md](docs/packet_walkthrough.md).
-- **2:30 – 3:00 | Incident Disposition & Plant Operations Safety:**
-  Walk through [docs/incident_report.md](docs/incident_report.md): distinguish protocol acknowledgment (`syn-evt-0006`) from physical conveyor state (unverified), explain why you never blindly block or scan a live PLC, and read the specific two-part verification question sent to Plant Operations.
+<div align="center"><sub>OT/ICS Threat Detection Lab — Reproducible Modbus/TCP monitoring, sensor visibility, and safe OT SOC triage.</sub></div>
